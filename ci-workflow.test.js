@@ -21,13 +21,13 @@ test("declares one workflow-level concurrency group", () => {
   assert.equal(typeof doc.concurrency.group, "string");
 });
 
-test("groups a pull request by its number and main by commit", () => {
+test("groups a pull request by event and number, and main by commit", () => {
   // Keyed on the event rather than the ref: a push to main or a dispatch at
   // it gets its own commit-keyed group, so no main run is canceled or
-  // evicted; anything else shares its pull request's group.
+  // evicted; anything else shares its event and pull request's group.
   assert.equal(
     doc.concurrency.group,
-    `ci-\${{ ${MAIN} && format('main-{0}', github.sha) || github.event.pull_request.number || github.ref }}`,
+    `ci-\${{ ${MAIN} && format('main-{0}', github.sha) || format('{0}-{1}', github.event_name, github.event.pull_request.number || github.ref) }}`,
   );
 });
 
