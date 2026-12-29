@@ -42,8 +42,8 @@ test("cancels on a push, open or reopen, never on main or an edit", () => {
 });
 
 test("still runs on an edit, so a retarget re-runs the lane", () => {
-  const types = doc.on.pull_request.types;
-  assert.ok(Array.isArray(types) && types.length > 0, "pull_request types not found");
+  const types = doc.on.pull_request_target.types;
+  assert.ok(Array.isArray(types) && types.length > 0, "pull_request_target types not found");
   assert.ok(types.includes("edited"));
   assert.ok(types.includes("synchronize"));
 });
